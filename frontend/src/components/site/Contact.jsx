@@ -1,9 +1,12 @@
 import { useState } from "react";
+import axios from "axios";
 import { Mail, MapPin, Linkedin, Send } from "lucide-react";
 import { profile } from "../../mock";
 import { Input } from "../ui/input";
 import { Textarea } from "../ui/textarea";
 import { useToast } from "../../hooks/use-toast";
+
+const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
 export default function Contact() {
   const { toast } = useToast();
@@ -12,25 +15,32 @@ export default function Contact() {
 
   const onChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
     if (!form.name || !form.email || !form.message) {
       toast({ title: "अरे जी — fill all the fields", description: "Even heroines need a name, an email and a story." });
       return;
     }
     setSending(true);
-    // Mock submission — stored in localStorage to be backend-ready
-    const stored = JSON.parse(localStorage.getItem("elina_messages") || "[]");
-    stored.push({ ...form, at: new Date().toISOString() });
-    localStorage.setItem("elina_messages", JSON.stringify(stored));
-    setTimeout(() => {
-      setSending(false);
+    try {
+      await axios.post(`${API}/contact`, form);
+      const firstName = form.name.split(" ")[0] || "friend";
       setForm({ name: "", email: "", message: "" });
       toast({
-        title: "Letter posted, " + (form.name.split(" ")[0] || "friend") + "!",
+        title: `Letter posted, ${firstName}!`,
         description: "Your message has been filed. कुछ दिनों में जवाब आएगा.",
       });
-    }, 700);
+    } catch (err) {
+      const detail = err?.response?.data?.detail;
+      toast({
+        title: "Postman returned the letter",
+        description: typeof detail === "string"
+          ? detail
+          : "Something went wrong on our end — please try again in a moment.",
+      });
+    } finally {
+      setSending(false);
+    }
   };
 
   return (

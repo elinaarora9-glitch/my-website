@@ -12,7 +12,7 @@ import Press from "./components/site/Press";
 import Education from "./components/site/Education";
 import Contact from "./components/site/Contact";
 import Footer from "./components/site/Footer";
-import { ChapterDivider, MarigoldGarland, MatchboxBanner } from "./components/site/Ornaments";
+import { ChapterDivider, MarigoldGarland } from "./components/site/Ornaments";
 
 const Home = () => {
   useEffect(() => {
@@ -28,7 +28,6 @@ const Home = () => {
         <Hero />
         <MarigoldGarland />
         <About />
-        <MatchboxBanner />
         <Work />
         <ChapterDivider label="THE TOOLBOX" hindi="औजार" />
         <Skills />

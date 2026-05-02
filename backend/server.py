@@ -1,11 +1,11 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, HTTPException
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
 from pathlib import Path
-from pydantic import BaseModel, Field, ConfigDict
+from pydantic import BaseModel, Field, ConfigDict, EmailStr
 from typing import List
 import uuid
 from datetime import datetime, timezone
@@ -37,6 +37,27 @@ class StatusCheck(BaseModel):
 class StatusCheckCreate(BaseModel):
     client_name: str
 
+
+# ---------- Portfolio: Contact messages ----------
+class ContactCreate(BaseModel):
+    name: str = Field(..., min_length=1, max_length=120)
+    email: EmailStr
+    message: str = Field(..., min_length=1, max_length=4000)
+
+
+class ContactMessage(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name: str
+    email: EmailStr
+    message: str
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+
+class ViewsResponse(BaseModel):
+    views: int
+
+
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
@@ -65,6 +86,54 @@ async def get_status_checks():
             check['timestamp'] = datetime.fromisoformat(check['timestamp'])
     
     return status_checks
+
+
+# ---------- Portfolio routes ----------
+
+@api_router.post("/contact", response_model=ContactMessage)
+async def create_contact_message(payload: ContactCreate):
+    """Persist a contact-form / postcard submission."""
+    msg = ContactMessage(**payload.model_dump())
+    doc = msg.model_dump()
+    doc["created_at"] = doc["created_at"].isoformat()
+    try:
+        await db.contact_messages.insert_one(doc)
+    except Exception as e:  # pragma: no cover
+        logging.exception("Failed to insert contact message")
+        raise HTTPException(status_code=500, detail="Could not save message") from e
+    return msg
+
+
+@api_router.get("/contact/messages", response_model=List[ContactMessage])
+async def list_contact_messages():
+    """Return all contact-form submissions, newest first."""
+    cursor = db.contact_messages.find({}, {"_id": 0}).sort("created_at", -1)
+    items = await cursor.to_list(1000)
+    for it in items:
+        if isinstance(it.get("created_at"), str):
+            it["created_at"] = datetime.fromisoformat(it["created_at"])
+    return items
+
+
+@api_router.post("/views/increment", response_model=ViewsResponse)
+async def increment_views():
+    """Atomically increment the global view counter and return the new value."""
+    result = await db.site_stats.find_one_and_update(
+        {"_id": "views"},
+        {"$inc": {"count": 1}},
+        upsert=True,
+        return_document=True,
+    )
+    # When upserting for the first time, motor may return the doc post-update
+    count = (result or {}).get("count", 1)
+    return ViewsResponse(views=int(count))
+
+
+@api_router.get("/views", response_model=ViewsResponse)
+async def get_views():
+    doc = await db.site_stats.find_one({"_id": "views"})
+    return ViewsResponse(views=int((doc or {}).get("count", 0)))
+
 
 # Include the router in the main app
 app.include_router(api_router)

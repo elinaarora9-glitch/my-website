@@ -1,13 +1,9 @@
 import { profile, stats, textures } from "../../mock";
 import { Quote } from "lucide-react";
-import { HindiWisp } from "./Ornaments";
 
 export default function About() {
   return (
     <section id="about" className="section-pad relative overflow-hidden">
-      {/* Decorative Hindi watermark */}
-      <HindiWisp text="कहानी" className="absolute top-32 -left-10 text-[14rem] leading-none hidden lg:block z-0" />
-
       <div className="max-w-7xl mx-auto px-5 md:px-10 relative z-[2]">
         <div className="ornament mb-12">
           <span>Chapter 01 · The Bio</span>

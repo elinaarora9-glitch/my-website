@@ -1,29 +1,34 @@
 import { useEffect, useState } from "react";
+import axios from "axios";
 import { ArrowDown, Sparkles, Mail, Star } from "lucide-react";
 import { profile, textures } from "../../mock";
-import { HindiWisp } from "./Ornaments";
+
+const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
 export default function Hero() {
-  const [views, setViews] = useState(0);
+  const [views, setViews] = useState(null);
 
   useEffect(() => {
-    const k = "elina_views";
-    const cur = parseInt(localStorage.getItem(k) || "1426", 10) + 1;
-    localStorage.setItem(k, String(cur));
-    setViews(cur);
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await axios.post(`${API}/views/increment`);
+        if (!cancelled) setViews(res.data.views);
+      } catch (e) {
+        if (!cancelled) setViews(null);
+      }
+    })();
+    return () => { cancelled = true; };
   }, []);
 
   return (
     <section id="home" className="relative grain-layer overflow-hidden">
-      {/* Decorative Hindi wisp (background overlay) */}
-      <HindiWisp text="नायिका" className="absolute top-20 right-[-4rem] text-[18rem] leading-none hidden lg:block z-0" />
-
       <div className="max-w-7xl mx-auto px-5 md:px-10 pt-12 md:pt-16 pb-20 md:pb-24 relative z-[2]">
         {/* Top issue line */}
         <div className="flex items-center justify-between mb-8 font-stamp text-[12px] text-ink-soft">
           <span>{profile.reelNumber}</span>
           <span className="hidden sm:inline">— हैलो जी · HELLO JI —</span>
-          <span>VIEWS · {views.toLocaleString()}</span>
+          <span>VIEWS · {views !== null ? views.toLocaleString() : "—"}</span>
         </div>
 
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
@@ -36,12 +41,12 @@ export default function Hero() {
               <span className="stamp text-teal">Vol. I · 2025</span>
             </div>
 
-            <h1 className="font-poster text-[48px] sm:text-[68px] lg:text-[84px] leading-[1] text-ink">
-              An <span className="text-terracotta italic font-display">engineer</span>,
+            <h1 className="font-poster text-[48px] sm:text-[68px] lg:text-[80px] leading-[1.02] text-ink">
+              An <span className="text-terracotta italic font-display">engineer</span>
               <br />
-              a <span className="text-marigold font-display italic">writer</span>,
+              with a <span className="text-marigold font-display italic">writer's</span>
               <br />
-              a student of <span className="text-teal">both</span>.
+              ear.
             </h1>
 
             <p className="mt-5 font-poster text-xl text-ink-soft">
