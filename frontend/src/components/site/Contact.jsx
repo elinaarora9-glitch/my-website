@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Mail, MapPin, Linkedin, Copy, Check, ArrowUpRight } from "lucide-react";
+import { Mail, Linkedin, Copy, Check, ArrowUpRight } from "lucide-react";
 import { profile } from "../../mock";
 import { useToast } from "../../hooks/use-toast";
 
@@ -22,7 +22,7 @@ export default function Contact() {
     {
       kind: "letter",
       title: "Send a letter",
-      hindi: "\u091a\u093f\u0920\u094d\u0920\u0940",
+      hindi: "चिट्ठी",
       sub: "elinaarora9@gmail.com",
       cta: "Open mail",
       href: `mailto:${profile.email}?subject=Hello%20Elina`,
@@ -32,25 +32,13 @@ export default function Contact() {
     {
       kind: "linkedin",
       title: "On LinkedIn",
-      hindi: "\u0932\u093f\u0902\u0915\u094d\u0921\u0907\u0928",
+      hindi: "लिंक्डइन",
       sub: "linkedin.com/in/elina-arora",
       cta: "Visit profile",
       href: profile.linkedin,
       external: true,
       Icon: Linkedin,
       tint: "var(--teal)",
-    },
-    {
-      kind: "find",
-      title: "Find me here",
-      hindi: "\u092a\u0924\u093e",
-      sub: profile.location,
-      cta: "On the map",
-      href:
-        "https://www.google.com/maps/search/?api=1&query=Patiala%2C+Punjab",
-      external: true,
-      Icon: MapPin,
-      tint: "var(--marigold-deep)",
     },
   ];
 
@@ -74,10 +62,10 @@ export default function Contact() {
           </div>
         </div>
 
-        {/* Three retro reach-out cards */}
-        <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
+        {/* Two retro reach-out cards */}
+        <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
           {cards.map((c, i) => {
-            const tilt = ["tilt-l-sm", "tilt-r-sm", "tilt-l-sm"][i];
+            const tilt = ["tilt-l-sm", "tilt-r-sm"][i];
             const linkProps = c.external
               ? { href: c.href, target: "_blank", rel: "noreferrer" }
               : { href: c.href };
