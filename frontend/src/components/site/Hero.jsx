@@ -42,11 +42,11 @@ export default function Hero() {
             </div>
 
             <h1 className="font-poster text-[48px] sm:text-[68px] lg:text-[80px] leading-[1.02] text-ink">
-              An <span className="text-terracotta italic font-display">engineer</span>
+              a woman of
               <br />
-              with a <span className="text-marigold font-display italic">writer's</span>
+              <span className="text-terracotta italic font-display">code</span> <span className="text-ink-soft">&</span>
               <br />
-              ear.
+              <span className="text-marigold font-display italic">culture</span>.
             </h1>
 
             <p className="mt-5 font-poster text-xl text-ink-soft">
