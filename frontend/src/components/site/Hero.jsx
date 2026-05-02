@@ -46,7 +46,7 @@ export default function Hero() {
               <br />
               <span className="text-terracotta italic font-display">Code</span> <span className="text-ink-soft">and</span>
               <br />
-              <span className="text-marigold font-poster" lang="hi">संस्कृति</span>.
+              <span className="text-marigold font-poster" lang="hi">कल्चर</span>.
             </h1>
 
             <p className="mt-5 font-poster text-xl text-ink-soft">
