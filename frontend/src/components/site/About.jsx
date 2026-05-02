@@ -1,10 +1,14 @@
 import { profile, stats, textures } from "../../mock";
 import { Quote } from "lucide-react";
+import { HindiWisp } from "./Ornaments";
 
 export default function About() {
   return (
-    <section id="about" className="section-pad relative">
-      <div className="max-w-7xl mx-auto px-5 md:px-10">
+    <section id="about" className="section-pad relative overflow-hidden">
+      {/* Decorative Hindi watermark */}
+      <HindiWisp text="कहानी" className="absolute top-32 -left-10 text-[14rem] leading-none hidden lg:block z-0" />
+
+      <div className="max-w-7xl mx-auto px-5 md:px-10 relative z-[2]">
         <div className="ornament mb-12">
           <span>Chapter 01 · The Bio</span>
         </div>
@@ -41,20 +45,20 @@ export default function About() {
           {/* Right: Newspaper-column copy */}
           <div className="lg:col-span-7">
             <h2 className="font-poster text-5xl md:text-6xl text-ink leading-[0.95]">
-              Behind the <span className="italic font-display text-terracotta">Bindi</span>,
-              <br /> a builder.
+              The <span className="italic font-display text-terracotta">long</span> version,
+              <br /> for the curious.
             </h2>
 
             <div className="thin-rule mt-8 mb-6" />
 
             <div className="grid sm:grid-cols-2 gap-8">
               <p className="text-ink-soft text-[15.5px] leading-[1.8] dropcap font-cormorant text-lg">
-                Hello जी. I'm Elina — a Computer Science engineer-in-the-making at TIET who lives at the intersection of logic and imagination. By day, I write Python and bend GPT models toward sustainability. By the same day (and most nights), I'm editing reels, writing copy that means something, and engineering the kind of brand strategy that turns quiet feeds into 800K dashboards.
+                Hello जी. I'm Elina — a Computer Science student at Thapar Institute of Engineering & Technology, quietly fascinated by the space where engineering meets storytelling. On most days you'll find me somewhere between a Python notebook and a notes app full of half-written sentences, trying to make sense of things that feel too big to hold in one hand.
               </p>
               <p className="text-ink-soft text-[15.5px] leading-[1.8] font-cormorant text-lg">
-                I've cracked cryptic hunts (hi, Codesprint 6.0), helped run hackathons with 2,000+ hackers, and anchored stages at three-day campus festivals. I am a published author. I believe a sharp brand and a sharp algorithm are made of the same stuff: rhythm, intent and a little bit of glitter.
+                My work lives at a small crossroads — sustainable technology, the craft of a good sentence, and the slow, careful work of building communities online. I have written a published book, prototyped an AI tool for the climate crisis, and along the way learnt that rigour and imagination are not really opposites. They are kind of the same thing, wearing different clothes.
                 <br /><br />
-                The world doesn't need another quiet portfolio. It needs a heroine on the marquee.
+                I am still learning, always. This portfolio is a quiet record of that.
               </p>
             </div>
 
@@ -64,7 +68,7 @@ export default function About() {
             >
               <Quote className="text-terracotta mb-2" size={20} />
               <p className="font-display italic text-2xl md:text-3xl text-ink leading-snug">
-                “The future is feminine, the aesthetic is retro, and the code, जी — the code is mine.”
+                “I write code the way I write prose — slowly, and with a lot of rewriting.”
               </p>
             </div>
           </div>

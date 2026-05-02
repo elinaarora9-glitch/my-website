@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Mail, Phone, MapPin, Linkedin, Send } from "lucide-react";
+import { Mail, MapPin, Linkedin, Send } from "lucide-react";
 import { profile } from "../../mock";
 import { Input } from "../ui/input";
 import { Textarea } from "../ui/textarea";
@@ -109,10 +109,6 @@ export default function Contact() {
                 <li className="flex items-center gap-3">
                   <Mail size={18} className="text-teal" />
                   <a href={`mailto:${profile.email}`} className="font-cormorant text-lg text-ink hover:text-terracotta transition-colors">{profile.email}</a>
-                </li>
-                <li className="flex items-center gap-3">
-                  <Phone size={18} className="text-teal" />
-                  <a href={`tel:${profile.phone.replace(/\s/g, "")}`} className="font-cormorant text-lg text-ink hover:text-terracotta transition-colors">{profile.phone}</a>
                 </li>
                 <li className="flex items-center gap-3">
                   <MapPin size={18} className="text-teal" />

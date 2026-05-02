@@ -7,10 +7,9 @@ export const profile = {
   initials: "E.A",
   tagline: "Logic, \u0907\u092E\u0948\u091C\u093F\u0928\u0947\u0936\u0928 & a little bit of glitter.",
   subtagline:
-    "Computer Science engineer-in-the-making, published author, and the editor behind an 800K digital empire — building at the intersection of code, culture and chai.",
+    "Computer Science student at TIET working at the seam of engineering and storytelling \u2014 writing Python, editing stories, and thinking about how good ideas reach the people who need them.",
   location: "Patiala, Punjab \u2014 \u092D\u093E\u0930\u0924",
   email: "elinaarora9@gmail.com",
-  phone: "+91 62838 09172",
   linkedin: "https://www.linkedin.com/in/elina-arora-a3b58328b",
   photo:
     "https://customer-assets.emergentagent.com/job_vintage-maharani/artifacts/k0dtqoli_image.png",
@@ -20,7 +19,7 @@ export const profile = {
 
 export const stats = [
   { label: "Dashboard Scaled", value: "800K" },
-  { label: "Reels Edited", value: "300+" },
+  { label: "Community Reach", value: "620K" },
   { label: "Hackers Reached", value: "2,000+" },
   { label: "Cryptic Hunts Won", value: "01" },
 ];
@@ -36,6 +35,19 @@ export const tickerWords = [
 ];
 
 export const projects = [
+  {
+    id: "outstation",
+    title: "Project Outstation",
+    titleHindi: "\u0906\u0909\u091F\u0938\u094D\u091F\u0947\u0936\u0928",
+    poster: "FANDOM \u00D7 MUSIC",
+    year: "2024\u201325",
+    role: "Fandom Lead \u00B7 Community Strategy",
+    tagline: "From a dorm room to a live-show audience of 10,000.",
+    description:
+      "Built and led the fan community for indie band Outstation \u2014 a network of 120+ fan pages and a 620K+ reach. For the launch of \u201cAaj Kal\u201d (Universal Music India \u00D7 Visva Records), I gathered videos and letters from hundreds of fans and turned them into a single collective poster, carried into the hands of a live audience in Guwahati. Embedded QR codes converted that physical moment into measurable Spotify growth.",
+    tags: ["Fandom", "Music", "Community", "Campaigns"],
+    accent: "indigo",
+  },
   {
     id: "econect",
     title: "Econect",
@@ -121,14 +133,19 @@ export const skills = [
   { name: "Brand Strategy", category: "Marketing" },
   { name: "Photography", category: "Marketing" },
   { name: "Content Dev", category: "Marketing" },
+  { name: "Canva", category: "Marketing" },
+  { name: "CapCut", category: "Marketing" },
   { name: "Empathic Writing", category: "Writing" },
   { name: "Storytelling", category: "Writing" },
+  { name: "Communication", category: "Writing" },
   { name: "Python", category: "Engineering" },
   { name: "AI / GPT", category: "Engineering" },
   { name: "Web Dev", category: "Engineering" },
   { name: "Cryptic Logic", category: "Engineering" },
+  { name: "Event Management", category: "Leadership" },
   { name: "PR & Hospitality", category: "Leadership" },
   { name: "Anchoring", category: "Leadership" },
+  { name: "Finance", category: "Leadership" },
 ];
 
 export const skillCategories = ["All", "Marketing", "Writing", "Engineering", "Leadership"];
@@ -141,17 +158,17 @@ export const press = [
     badge: "BACKSTAGE",
   },
   {
-    quote: "From zero to 800K \u2014 and she made it look effortless.",
-    source: "The Dashboard, never lies",
-    badge: "BOX OFFICE",
+    quote: "Quietly persistent. The kind of person who finishes things.",
+    source: "An old project lead",
+    badge: "MENTIONED",
   },
   {
-    quote: "The cryptic hunt didn't stand a chance against her.",
-    source: "Codesprint 6.0",
+    quote: "She reads the room before she writes a line.",
+    source: "Codesprint 6.0 \u00b7 Cryptic Hunt",
     badge: "WINNER",
   },
   {
-    quote: "Equal parts marketer, engineer and storyteller. Rare combination.",
+    quote: "Equal parts marketer, engineer and storyteller. A rare combination.",
     source: "Thapar ACM Student Chapter",
     badge: "FEATURED",
   },

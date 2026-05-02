@@ -6,7 +6,7 @@ import {
   DialogTrigger,
 } from "../ui/dialog";
 import { profile, projects, education, skills } from "../../mock";
-import { Mail, Phone, Linkedin, MapPin } from "lucide-react";
+import { Mail, Linkedin, MapPin } from "lucide-react";
 
 export default function ResumeDialog({ children }) {
   return (
@@ -25,7 +25,6 @@ export default function ResumeDialog({ children }) {
             <div className="font-stamp text-[11px] tracking-widest text-marigold mb-2">CONTACT</div>
             <ul className="space-y-1 text-ink">
               <li className="flex items-center gap-2"><Mail size={14} className="text-teal" />{profile.email}</li>
-              <li className="flex items-center gap-2"><Phone size={14} className="text-teal" />{profile.phone}</li>
               <li className="flex items-center gap-2"><Linkedin size={14} className="text-teal" />linkedin.com/in/elina-arora</li>
               <li className="flex items-center gap-2"><MapPin size={14} className="text-teal" />{profile.location}</li>
             </ul>

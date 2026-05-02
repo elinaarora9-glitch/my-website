@@ -29,7 +29,6 @@ export default function Footer() {
             <div className="font-stamp text-[12px] tracking-widest text-marigold mb-3">CORRESPONDENCE</div>
             <ul className="space-y-2 font-cormorant text-lg text-cream/85">
               <li><a href={`mailto:${profile.email}`} className="hover:text-marigold transition-colors">{profile.email}</a></li>
-              <li>{profile.phone}</li>
               <li>{profile.location}</li>
               <li>
                 <a href={profile.linkedin} target="_blank" rel="noreferrer" className="hover:text-marigold transition-colors">LinkedIn</a>

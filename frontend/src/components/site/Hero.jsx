@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowDown, Sparkles, Mail, Star } from "lucide-react";
 import { profile, textures } from "../../mock";
+import { HindiWisp } from "./Ornaments";
 
 export default function Hero() {
   const [views, setViews] = useState(0);
@@ -14,7 +15,10 @@ export default function Hero() {
 
   return (
     <section id="home" className="relative grain-layer overflow-hidden">
-      <div className="max-w-7xl mx-auto px-5 md:px-10 pt-12 md:pt-16 pb-20 md:pb-24">
+      {/* Decorative Hindi wisp (background overlay) */}
+      <HindiWisp text="नायिका" className="absolute top-20 right-[-4rem] text-[18rem] leading-none hidden lg:block z-0" />
+
+      <div className="max-w-7xl mx-auto px-5 md:px-10 pt-12 md:pt-16 pb-20 md:pb-24 relative z-[2]">
         {/* Top issue line */}
         <div className="flex items-center justify-between mb-8 font-stamp text-[12px] text-ink-soft">
           <span>{profile.reelNumber}</span>
@@ -27,39 +31,39 @@ export default function Hero() {
           <div className="lg:col-span-7 relative z-10">
             <div className="flex items-center gap-3 mb-5">
               <span className="stamp text-terracotta">
-                <Sparkles size={12} /> Now Showing
+                <Sparkles size={12} /> Now Online
               </span>
-              <span className="stamp text-teal">Vol. I</span>
+              <span className="stamp text-teal">Vol. I · 2025</span>
             </div>
 
-            <h1 className="font-poster text-[52px] sm:text-[72px] lg:text-[96px] leading-[0.95] text-ink">
-              The <span className="text-terracotta italic font-display">Heroine</span>
+            <h1 className="font-poster text-[48px] sm:text-[68px] lg:text-[84px] leading-[1] text-ink">
+              An <span className="text-terracotta italic font-display">engineer</span>,
               <br />
-              of <span className="text-marigold font-display italic">Code</span> &
+              a <span className="text-marigold font-display italic">writer</span>,
               <br />
-              <span className="text-teal">Culture.</span>
+              a student of <span className="text-teal">both</span>.
             </h1>
 
-            <p className="mt-4 font-poster text-2xl text-ink-soft">
-              {profile.nameDevanagari} · <span className="font-display italic text-ink">Elina Arora</span>
+            <p className="mt-5 font-poster text-xl text-ink-soft">
+              हैलो जी · <span className="font-display italic text-ink">Elina Arora</span>
             </p>
 
-            <p className="mt-7 max-w-xl text-ink-soft text-[17px] leading-relaxed font-cormorant text-xl">
+            <p className="mt-6 max-w-xl text-ink-soft leading-relaxed font-cormorant text-xl">
               {profile.subtagline}
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <a href="#work" className="btn-vintage">
-                See the Reel <ArrowDown size={16} />
+                See the work <ArrowDown size={16} />
               </a>
               <a href="#contact" className="btn-vintage btn-vintage-outline">
-                <Mail size={16} /> Get in touch
+                <Mail size={16} /> Say hello
               </a>
               <div className="flex items-center gap-2 ml-2">
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} size={14} className="text-marigold" fill="currentColor" />
                 ))}
-                <span className="font-stamp text-[12px] text-ink-soft">CRITIC'S CHOICE</span>
+                <span className="font-stamp text-[12px] text-ink-soft">RECENTLY PUBLISHED</span>
               </div>
             </div>
           </div>
@@ -113,7 +117,7 @@ export default function Hero() {
                   <path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" />
                 </defs>
                 <text fontFamily="Bebas Neue" fontSize="12" letterSpacing="4" fill="#2a1d12">
-                  <textPath href="#circ">EST 2025 • RETRO MIND • RADICAL CODE • </textPath>
+                  <textPath href="#circ">EST 2025 • STUDENT • WRITER • BUILDER • </textPath>
                 </text>
                 <circle cx="60" cy="60" r="22" fill="#e6a23a" stroke="#2a1d12" strokeWidth="2" />
                 <text x="60" y="64" textAnchor="middle" fontFamily="Yatra One" fontSize="16" fill="#2a1d12">E.A</text>
@@ -124,10 +128,10 @@ export default function Hero() {
       </div>
 
       {/* Bottom rule */}
-      <div className="max-w-7xl mx-auto px-5 md:px-10">
+      <div className="max-w-7xl mx-auto px-5 md:px-10 relative z-[2]">
         <div className="double-rule py-3 flex items-center justify-between font-stamp text-[12px] text-ink">
-          <span>WRITER · CODER · EDITOR · ANCHOR</span>
-          <span className="hidden md:inline">— SCROLL FOR MORE —</span>
+          <span>STUDENT · WRITER · BUILDER · READER</span>
+          <span className="hidden md:inline">— SCROLL FOR THE LONGER STORY —</span>
           <span>{profile.location}</span>
         </div>
       </div>

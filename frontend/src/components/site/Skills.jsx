@@ -15,8 +15,7 @@ export default function Skills() {
         <div className="ornament mb-6"><span>Chapter 03 · The Talents</span></div>
         <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
           <h2 className="font-poster text-5xl md:text-6xl text-ink leading-[0.95]">
-            What she <span className="italic font-display text-terracotta">brings</span><br />
-            to the set.
+            The <span className="italic font-display text-terracotta">toolbox</span>.
           </h2>
           <div className="flex items-center gap-2 flex-wrap">
             {skillCategories.map((c) => (

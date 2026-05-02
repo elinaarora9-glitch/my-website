@@ -78,15 +78,15 @@ export default function Work() {
       <div className="max-w-7xl mx-auto px-5 md:px-10">
         <div className="flex items-end justify-between flex-wrap gap-6 mb-10">
           <div>
-            <div className="ornament mb-4"><span>Chapter 02 · The Reel</span></div>
+            <div className="ornament mb-4"><span>Chapter 02 · The Work</span></div>
             <h2 className="font-poster text-5xl md:text-6xl text-ink leading-[0.95]">
-              Featured <span className="italic font-display text-terracotta">productions</span>.
+              Selected <span className="italic font-display text-terracotta">work</span>.
             </h2>
             <p className="font-cormorant italic text-xl text-ink-soft mt-3 max-w-xl">
-              Six headline acts — from AI for the planet to a cryptic hunt cracked over chai.
+              A handful of projects across community, climate-tech and campus craft — quietly, carefully built.
             </p>
           </div>
-          <span className="stamp text-teal">SIX FEATURES</span>
+          <span className="stamp text-teal">SEVEN PIECES</span>
         </div>
 
         <div className="grid md:grid-cols-2 gap-8 lg:gap-10">
